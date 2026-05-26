@@ -188,6 +188,150 @@
                 box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 30px rgba(16, 185, 129, 0.35);
             }
         }
+
+        /* 人像與場景展演照片 */
+        .media-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: #ffffff;
+            box-shadow: 0 14px 30px -22px rgba(15, 23, 42, 0.45);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .media-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 34px -20px rgba(37, 99, 235, 0.3);
+        }
+
+        .media-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .media-card:hover .media-image {
+            transform: scale(1.04);
+        }
+
+        .media-link {
+            display: block;
+            height: 100%;
+            cursor: zoom-in;
+        }
+
+        .media-meta {
+            padding: 1rem 1.1rem 1.15rem;
+            background: linear-gradient(180deg, #ffffff, rgba(248, 250, 252, 0.95));
+        }
+
+        .media-year {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--brand-blue);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .media-desc {
+            font-size: 14px;
+            line-height: 1.55;
+            color: var(--brand-gray);
+            font-weight: 600;
+        }
+
+        .portrait-showcase {
+            border-radius: 1.75rem;
+            overflow: hidden;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            box-shadow: 0 28px 44px -28px rgba(37, 99, 235, 0.45);
+            background: #ffffff;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-panel {
+            width: min(1100px, 96vw);
+            max-height: 92vh;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 25px 55px -20px rgba(15, 23, 42, 0.9);
+        }
+
+        .lightbox-image-wrap {
+            background: #020617;
+            max-height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 78vh;
+            object-fit: contain;
+        }
+
+        .lightbox-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1rem;
+            color: #e2e8f0;
+        }
+
+        .lightbox-caption {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .lightbox-year {
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #93c5fd;
+        }
+
+        .lightbox-btn {
+            width: 2.6rem;
+            height: 2.6rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: rgba(15, 23, 42, 0.75);
+            color: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .lightbox-btn:hover {
+            background: rgba(37, 99, 235, 0.25);
+            border-color: rgba(37, 99, 235, 0.6);
+            color: #ffffff;
+        }
     </style>
 </head>
 <body class="selection:bg-brand-blue/10 selection:text-brand-blue">
@@ -220,6 +364,7 @@
             <nav class="hidden lg:flex items-center space-x-8">
                 <a href="#hero" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">首頁</a>
                 <a href="#about" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">關於王得忠</a>
+                <a href="#mywork-gallery" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">現場展演</a>
                 <a href="#solutions" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">AI 轉型方案</a>
                 <a href="#cases" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">實戰案例</a>
                 <a href="#blog" class="text-sm font-medium text-brand-slate hover:text-brand-blue transition-colors">技術部落格</a>
@@ -236,6 +381,7 @@
         <div id="mobile-menu" class="hidden lg:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 flex-col px-6 py-6 space-y-4 shadow-xl transition-all duration-300">
             <a href="#hero" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">首頁</a>
             <a href="#about" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">關於王得忠</a>
+            <a href="#mywork-gallery" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">現場展演</a>
             <a href="#solutions" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">AI 轉型方案</a>
             <a href="#cases" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">實戰案例</a>
             <a href="#blog" class="mobile-nav-link text-base font-semibold text-brand-slate py-2 border-b border-slate-100 block">技術部落格</a>
@@ -402,6 +548,16 @@
 
                 <!-- 右側：經驗里程碑與時間數據卡片 -->
                 <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-6 reveal-element">
+
+                    <div class="sm:col-span-2 portrait-showcase premium-border-hover">
+                        <a href="mywork/鍾皓軒-headshot-01.jpg" class="media-link" data-lightbox="portfolio" data-caption="鍾皓軒個人形象照，聚焦 AI 顧問與企業數位轉型專業定位" data-year="2026">
+                            <img src="mywork/鍾皓軒-headshot-01.jpg" alt="鍾皓軒 個人形象照" class="media-image h-[500px]" loading="lazy">
+                        </a>
+                        <div class="media-meta">
+                            <p class="media-year">Year 2026</p>
+                            <p class="media-desc">鍾皓軒個人形象照，作為關於我區塊主視覺，清楚傳達專業顧問形象與品牌辨識。</p>
+                        </div>
+                    </div>
                     
                     <div class="glass-card p-6 rounded-2xl premium-border-hover flex flex-col justify-between h-40">
                         <div class="w-10 h-10 rounded-xl bg-brand-blue/10 flex items-center justify-center text-brand-blue">
@@ -479,7 +635,85 @@
         </div>
     </section>
 
-    <!-- 4. 我解決什麼問題區塊 -->
+    <!-- 4. 內訓與專案現場展演 -->
+    <section id="mywork-gallery" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-element">
+                <span class="text-sm font-bold text-brand-mint uppercase tracking-widest block mb-3">Field Moments</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-slate tracking-tight">
+                    內訓與專案現場展演
+                </h2>
+                <p class="text-brand-gray mt-4">
+                    從政府專案、產業論壇到企業內訓，把 AI 與數位轉型落地到真實工作場景。
+                </p>
+                <div class="w-16 h-1 bg-gradient-to-r from-brand-mint to-brand-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal-element">
+                <figure class="media-card">
+                    <a href="mywork/國科會-expo-stage-01.jpg" class="media-link h-72" data-lightbox="portfolio" data-caption="國科會專案成果發表舞台，分享 AI 導入策略與落地成果" data-year="2025">
+                        <img src="mywork/國科會-expo-stage-01.jpg" alt="國科會專案展演現場" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2025</p>
+                        <p class="media-desc">國科會專案成果發表舞台，分享 AI 導入策略與落地成果。</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                    <a href="mywork/台灣 Top3 IC設計-expo-stage-02.jpg" class="media-link h-72" data-lightbox="portfolio" data-caption="台灣 Top3 IC 設計產業論壇展演，聚焦 AI 製造與流程升級" data-year="2025">
+                        <img src="mywork/台灣 Top3 IC設計-expo-stage-02.jpg" alt="台灣 Top3 IC 設計產業展演現場" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2025</p>
+                        <p class="media-desc">台灣 Top3 IC 設計產業論壇展演，聚焦 AI 製造與流程升級。</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                    <a href="mywork/工研院-training-classroom-02.png" class="media-link h-72" data-lightbox="portfolio" data-caption="工研院企業內訓課堂，主題為生成式 AI 工作流程設計與實作" data-year="2024">
+                        <img src="mywork/工研院-training-classroom-02.png" alt="工研院企業內訓課堂" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2024</p>
+                        <p class="media-desc">工研院企業內訓課堂，主題為生成式 AI 工作流程設計與實作。</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                    <a href="mywork/資策會-training-classroom-03.png" class="media-link h-72" data-lightbox="portfolio" data-caption="資策會培訓課程現場，協助學員建立企業 AI 導入框架" data-year="2024">
+                        <img src="mywork/資策會-training-classroom-03.png" alt="資策會培訓教學現場" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2024</p>
+                        <p class="media-desc">資策會培訓課程現場，協助學員建立企業 AI 導入框架。</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                    <a href="mywork/台灣 Top3 航空業-training-classroom-04.png" class="media-link h-72" data-lightbox="portfolio" data-caption="台灣 Top3 航空業內訓，聚焦跨部門協作與 AI 生產力提升" data-year="2026">
+                        <img src="mywork/台灣 Top3 航空業-training-classroom-04.png" alt="台灣 Top3 航空業內訓現場" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2026</p>
+                        <p class="media-desc">台灣 Top3 航空業內訓，聚焦跨部門協作與 AI 生產力提升。</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="media-card">
+                    <a href="mywork/台灣 Top3 電信業-training-classroom-01.png" class="media-link h-72" data-lightbox="portfolio" data-caption="台灣 Top3 電信業內訓課程，導入客服與知識管理 AI 應用" data-year="2026">
+                        <img src="mywork/台灣 Top3 電信業-training-classroom-01.png" alt="台灣 Top3 電信業內訓課程" class="media-image" loading="lazy">
+                    </a>
+                    <figcaption class="media-meta">
+                        <p class="media-year">Year 2026</p>
+                        <p class="media-desc">台灣 Top3 電信業內訓課程，導入客服與知識管理 AI 應用。</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 我解決什麼問題區塊 -->
     <section class="py-24 relative z-10">
         <div class="max-w-7xl mx-auto px-6">
             
@@ -1060,6 +1294,31 @@
         </div>
     </footer>
 
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <div class="lightbox-panel">
+            <div class="lightbox-image-wrap">
+                <img id="lightbox-image" class="lightbox-image" src="" alt="放大檢視圖片">
+            </div>
+            <div class="lightbox-footer">
+                <button id="lightbox-prev" class="lightbox-btn" type="button" aria-label="上一張">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <div>
+                    <p id="lightbox-year" class="lightbox-year"></p>
+                    <p id="lightbox-caption" class="lightbox-caption"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="lightbox-next" class="lightbox-btn" type="button" aria-label="下一張">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                    <button id="lightbox-close" class="lightbox-btn" type="button" aria-label="關閉">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <script>
         // 初始化 Lucide Icons
@@ -1280,6 +1539,79 @@
         revealElements.forEach(el => {
             el.classList.add('reveal-element');
             revealObserver.observe(el);
+        });
+
+        // ----------------------------------------------------
+        // 7. 圖片 Lightbox（支援左右切換）
+        // ----------------------------------------------------
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxYear = document.getElementById('lightbox-year');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxItems = Array.from(document.querySelectorAll('[data-lightbox="portfolio"]'));
+        let currentLightboxIndex = 0;
+
+        function renderLightbox(index) {
+            const item = lightboxItems[index];
+            if (!item) return;
+            const imageSrc = item.getAttribute('href');
+            const caption = item.getAttribute('data-caption') || '';
+            const year = item.getAttribute('data-year') || '';
+
+            currentLightboxIndex = index;
+            lightboxImage.src = imageSrc;
+            lightboxCaption.textContent = caption;
+            lightboxYear.textContent = year ? `Year ${year}` : '';
+        }
+
+        function openLightbox(index) {
+            renderLightbox(index);
+            lightbox.classList.add('active');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        function showPrevImage() {
+            const nextIndex = (currentLightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
+            renderLightbox(nextIndex);
+        }
+
+        function showNextImage() {
+            const nextIndex = (currentLightboxIndex + 1) % lightboxItems.length;
+            renderLightbox(nextIndex);
+        }
+
+        lightboxItems.forEach((item, index) => {
+            item.addEventListener('click', (event) => {
+                event.preventDefault();
+                openLightbox(index);
+            });
+        });
+
+        lightboxPrev.addEventListener('click', showPrevImage);
+        lightboxNext.addEventListener('click', showNextImage);
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        lightbox.addEventListener('click', (event) => {
+            if (event.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (event.key === 'Escape') closeLightbox();
+            if (event.key === 'ArrowLeft') showPrevImage();
+            if (event.key === 'ArrowRight') showNextImage();
         });
 
     </script>
